@@ -1641,19 +1641,15 @@ function handleYesClick() {
 
 
 
-// ==========================================================
-// FINAL QUESTION: Will u marry me?  Yes / No
-//  - No  -> "How dare u" screen -> Go back
-//  - Yes -> Thank you + written message
-// index.html e script.js er PORE load koro: <script src="final-question.js"></script>
+/// ==========================================================
+// FINAL QUESTION & LETTER FLOW SCRIPT
 // ==========================================================
 (function () {
     'use strict';
 
-    const SECTION_KEY = 'final-question';          // goToSection('final-question')
+    const SECTION_KEY = 'final-question';
     const SECTION_ID  = 'section-final-question';
 
-    // No bar bar chaple subtitle bodlabe (title shobshomoy "How dare u!")
     const NO_LINES = [
         'Go back and click <b>YES</b>! 😤💖',
         'Ekbar bollam to... go back and click <b>YES</b>! 😡',
@@ -1661,11 +1657,10 @@ function handleYesClick() {
         'Tumi eta nijeo jano, <b>YES</b> chhara kono option nai! 🙄💖'
     ];
 
-    const $ = id => document.getElementById(id);
     let noCount = 0;
     let rainTimers = [];
 
-    // ---------- Small WebAudio sounds (kono file lagbe na) ----------
+    // ---------- Small WebAudio sounds ----------
     function tone(freqs, step, dur, type, vol) {
         try {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -1687,27 +1682,27 @@ function handleYesClick() {
 
     // ---------- View switcher ----------
     function show(view) {
-        ['question', 'no', 'yes'].forEach(v => {
-            const el = $('fq-view-' + v);
+        ['wish', 'suspense', 'question', 'no', 'yes'].forEach(v => {
+            const el = document.getElementById('fq-view-' + v);
             if (!el) return;
             const on = v === view;
             el.style.display = on ? 'block' : 'none';
             el.classList.remove('pop');
             if (on) { void el.offsetWidth; el.classList.add('pop'); }
         });
-        const sec = $(SECTION_ID);
+        const sec = document.getElementById(SECTION_ID);
         if (sec) sec.scrollTop = 0;
     }
 
     function clearRain() {
         rainTimers.forEach(clearTimeout);
         rainTimers = [];
-        const sec = $(SECTION_ID);
+        const sec = document.getElementById(SECTION_ID);
         if (sec) sec.querySelectorAll('.fq-rain').forEach(n => n.remove());
     }
 
     function rain() {
-        const sec = $(SECTION_ID);
+        const sec = document.getElementById(SECTION_ID);
         if (!sec) return;
         const emojis = ['💖', '✨', '🎉', '💍', '🌸', '💗', '🥰'];
         for (let i = 0; i < 40; i++) {
@@ -1726,9 +1721,18 @@ function handleYesClick() {
         }
     }
 
-    // ---------- Buttons ----------
+    // ---------- Flow Actions ----------
+    function showSuspense() {
+        show('suspense');
+        tone([300, 450, 600], 0.15, 0.4, 'triangle', 0.1);
+        // 2 seconds suspense delay before showing the main question
+        setTimeout(() => {
+            show('question');
+        }, 2000);
+    }
+
     function chooseNo() {
-        const text = $('fq-no-text');
+        const text = document.getElementById('fq-no-text');
         if (text) text.innerHTML = NO_LINES[Math.min(noCount, NO_LINES.length - 1)];
         noCount++;
         show('no');
@@ -1745,15 +1749,15 @@ function handleYesClick() {
         rain();
     }
 
+    window.fqShowSuspense = showSuspense;
     window.fqChooseNo = chooseNo;
     window.fqGoBack = goBack;
     window.fqChooseYes = chooseYes;
 
-    // ---------- Section e dhukle abar prothom theke ----------
     function reset() {
         noCount = 0;
         clearRain();
-        show('question');
+        show('wish'); // Start from the first birthday letter view
     }
 
     const origGo = window.goToSection;
@@ -1764,5 +1768,3 @@ function handleYesClick() {
 
     document.addEventListener('DOMContentLoaded', reset);
 })();
-
-
