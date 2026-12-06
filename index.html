@@ -645,6 +645,17 @@
 
     </div>
 </section>
+        <!-- Password Protection Overlay -->
+<div id="password-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #FFFBF7; z-index: 9999; display: flex; justify-content: center; align-items: center; text-align: center;">
+    <div style="padding: 30px; background: #fff; border: 2px dashed #E8A5AC; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 320px; width: 90%;">
+        <h3 style="font-family: 'Playfair Display', serif; color: #5C4B43; margin-bottom: 15px;">🔒 Enter Password</h3>
+        <p style="font-size: 0.9rem; color: #7A6B63; margin-bottom: 15px;">এই ওয়েবসাইটে ঢুকতে হলে পাসওয়ার্ড দাও:</p>
+        <input type="password" id="site-password" placeholder="পাসওয়ার্ড লিখো..." style="padding: 10px 15px; width: 100%; border: 1px solid #E2D4CC; border-radius: 25px; outline: none; margin-bottom: 15px; text-align: center; font-size: 1rem;">
+        <br>
+        <button onclick="checkPassword()" style="padding: 10px 25px; background: linear-gradient(135deg, #E8A5AC, #C8858C); color: #fff; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">Submit 💖</button>
+        <p id="error-msg" style="color: #B83245; font-size: 0.85rem; margin-top: 10px; display: none;">ভুল পাসওয়ার্ড! আবার চেষ্টা করো।</p>
+    </div>
+</div>
     </div> <!-- End of app-container -->
 
     <!-- Custom JavaScript (type="module" chhara, nahole onclick kaj kore na) -->
