@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jhuma! 💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="final-question.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Main Mobile App Container -->
+    <div class="app-container">
+
+        <!-- Fixed Global Music Toggle Button -->
+        <button id="music-toggle" class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+        <!-- ==========================================
+           SECTION 01: Welcome Card (Fixed Auto Slider)
+           ========================================== -->
+        <section id="section-1" class="birthday-section active">
+            <div class="content-box">
+                <div class="welcome-card">
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <span class="card-username">✨ special_gift_for_you</span>
+                        <span class="card-dots">•••</span>
+                    </div>
+
+                    <!-- Photo / Visual Frame Area (Auto Slider) -->
+                    <div class="card-photo-frame hero-slider-frame" onclick="triggerFloatingHeart(event)">
+                        <img src="assets/images/jhuma1.jpg" class="hero-slide active" alt="Jhuma 1">
+                        <img src="assets/images/jhuma2.jpg" class="hero-slide" alt="Jhuma 2">
+                        <img src="assets/images/jhuma3.jpg" class="hero-slide" alt="Jhuma 3">
+
+                        <div class="slide-caption-badge">Tap here for love! 💖</div>
+                        <div id="floating-hearts-container"></div>
+                    </div>
+
+                    <!-- Card Caption -->
+                    <div class="card-caption">
+                        <h1 class="romantic-title">Happy Birthday, Jhumuu! 💖</h1>
+                        <p class="subtitle">A little digital world made just for you, filled with memories and surprises.</p>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="card-actions">
+                        <div class="action-icons">
+                            <button class="icon-btn" onclick="handleLike()" id="like-btn">❤️ <span id="like-count">0</span></button>
+                            <button class="icon-btn" onclick="toggleCommentBox()">💬</button>
+                            <button class="icon-btn" onclick="handleShare()">✈️</button>
+                        </div>
+
+                        <!-- Comment Section -->
+                        <div id="comment-section" class="comment-section">
+                            <input type="text" id="comment-input" placeholder="Write a sweet comment..." />
+                            <button onclick="postComment()" class="post-btn">Post</button>
+                            <div id="comment-list" class="comment-list">
+                                <div class="comment-item"><b>Jhuma:</b> Best birthday gift ever! 🥰</div>
+                            </div>
+                        </div>
+
+                        <button class="primary-btn pulse-anim" onclick="openDashboard()">Open Your Gift ✨</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 02: Dashboard Hub (Menu Grid)
+           ========================================== -->
+        <section id="section-2" class="birthday-section">
+            <div class="content-box dashboard-box">
+                <div class="dashboard-header">
+                    <h2>🎁 Jhuma's Birthday Hub</h2>
+                    <p>Explore all surprises below! Tap any card to open.</p>
+                    <div class="progress-bar-container">
+                        <div id="hub-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <small id="hub-progress-text">Explored: 0 / 10 sections</small>
+                </div>
+
+                <!-- Interactive Section Cards Grid -->
+                <div class="dashboard-grid">
+                    <div class="hub-card" onclick="goToSection(3)">
+                        <span class="hub-icon">🐾</span>
+                        <span class="hub-title">Funny Character</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(4)">
+                        <span class="hub-icon">💌</span>
+                        <span class="hub-title">Open When...</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(5)">
+                        <span class="hub-icon">📸</span>
+                        <span class="hub-title">Memory Lane</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(6)">
+                        <span class="hub-icon">🏆</span>
+                        <span class="hub-title">Fun Awards</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(7)">
+                        <span class="hub-icon">🍪</span>
+                        <span class="hub-title">Fortune Cookies</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(8)">
+                        <span class="hub-icon">✨</span>
+                        <span class="hub-title">Wish Vault</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(9)">
+                        <span class="hub-icon">🎮</span>
+                        <span class="hub-title">Fun Quiz</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(10)">
+                        <span class="hub-icon">🎟️</span>
+                        <span class="hub-title">Secret Scratch Cards ✨</span>
+                    </div>
+                    <div class="hub-card" onclick="goToSection(11)">
+                        <span class="hub-icon">🏛️</span>
+                        <span class="hub-title">Jhuma's Museum</span>
+                    </div>
+                    <!-- Ask Me Anything (Q&A) -->
+                    <div class="hub-card" onclick="goToSection('qna')">
+                        <span class="hub-icon">💬</span>
+                        <span class="hub-title">Ask Me Anything</span>
+                    </div>
+                    <!-- Final Ring Reveal (Locked Initially) -->
+                    <div class="hub-card locked-card special-ring-card" id="ring-reveal-card" onclick="tryOpenRingReveal()">
+                        <span class="hub-icon">❓</span>
+                        <span class="hub-title">Final Question <br><small>(Locked 🔒)</small></span>
+                    </div>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="nav-buttons" style="margin-top: 10px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(1)">🏠 Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Cute Note Modal (Locked Ring Reveal Alert) -->
+        <div id="custom-modal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="modal-icon">🔒</div>
+                <h3>ফাইনাল কোশ্চেন লক করা আছে!</h3>
+                <p id="modal-msg">আগে বাকি সেকশনগুলো ঘুরে দেখুন। আপনার আরও কয়েকটি সেকশন ভিজিট করা বাকি আছে!</p>
+                <button class="primary-btn modal-close-btn" onclick="closeCustomModal()">ঠিক আছে 💖</button>
+            </div>
+        </div>
+          
+        <!-- ==========================================
+           SECTION 03: Funny Character Corner
+           ========================================== -->
+        <section id="section-3" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Funny Character Corner 🐾</h2>
+                    <p>Tap the birthday buddy to see what it says!</p>
+                </div>
+
+                <div class="character-stage">
+                    <div class="speech-bubble" id="char-speech">
+                        "আজকে সারা পৃথিবীর সবথেকে কিউট রানি হলো আমাদের ঝুমা! 👑💖"
+                    </div>
+                    <div class="character-avatar" id="avatar-icon" onclick="pokeCharacter()">
+                        🧸
+                    </div>
+                    <button class="poke-btn" onclick="pokeCharacter()">Poke Buddy 👉</button>
+                </div>
+
+                <div class="nav-buttons" style="width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 ড্যাশবোর্ডে ফিরে যাও (Hub)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 04: Open When... Letters
+           ========================================== -->
+        <section id="section-4" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Open When... Letters 💌</h2>
+                    <p class="subtitle">Tap an envelope to read a special note made just for Jhumu!</p>
+                </div>
+
+                <div class="envelope-grid">
+                    <div class="envelope-card" onclick="openLetter(1)">
+                        <span class="env-icon">💌</span>
+                        <span class="env-title">যখন মন খারাপ থাকে</span>
+                    </div>
+                    <div class="envelope-card" onclick="openLetter(2)">
+                        <span class="env-icon">💌</span>
+                        <span class="env-title">যখন আমাকে খুব মিস করবে</span>
+                    </div>
+                    <div class="envelope-card" onclick="openLetter(3)">
+                        <span class="env-icon">💌</span>
+                        <span class="env-title">যখন তোমার ভীষণ রাগ উঠবে</span>
+                    </div>
+                    <div class="envelope-card" onclick="openLetter(4)">
+                        <span class="env-icon">💌</span>
+                        <span class="env-title">যখন নিজেকে একা মনে হবে</span>
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="width: 100%; margin-top: 15px;">
+                    <button class="secondary-btn" onclick="goToSection(2)">⬅️ ড্যাশবোর্ডে ফিরে যাও (Hub)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Reading Modal -->
+        <div id="letter-modal" class="modal-overlay">
+            <div class="letter-card">
+                <div class="letter-stamp">✨ 💖 ✨</div>
+                <h3 id="letter-title">Open When Title</h3>
+                <p id="letter-content">Letter content goes here...</p>
+                <button class="primary-btn" onclick="closeLetterModal()">বন্ধ করো 🌸</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 05: Memory Lane (Dynamic Polaroid Wall)
+           ========================================== -->
+        <section id="section-5" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Memory Lane 📸</h2>
+                    <p class="subtitle">স্মৃতির পাতায় ঝুমু রানীর মুহূর্তগুলো চিরকাল সেভ থাকবে! ✨</p>
+                </div>
+
+                <div style="margin-bottom: 15px; width: 100%; text-align: center;">
+                    <button class="primary-btn" onclick="openAddMemoryModal()" style="padding: 8px 16px; font-size: 0.85rem; border-radius: 20px;">
+                        ➕ নতুন স্মৃতি যোগ করো (Add Memory)
+                    </button>
+                </div>
+
+                <div class="polaroid-grid" id="polaroid-container"></div>
+
+                <div class="nav-buttons" style="width: 100%; margin-top: 15px;">
+                    <button class="secondary-btn" onclick="goToSection(2)">⬅️ ড্যাশবোর্ডে ফিরে যাও (Hub)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Memory Input Modal -->
+        <div id="memory-modal" class="modal-overlay">
+            <div class="modal-card">
+                <h3>নতুন স্মৃতি যোগ করো 📸</h3>
+                <p>একটি সুন্দর ছবি সিলেক্ট করো এবং তোমার মনের মতো ক্যাপশন লেখো!</p>
+
+                <input type="file" id="new-memory-img" accept="image/*" style="width: 100%; margin-bottom: 12px; font-size: 0.8rem;">
+                <input type="text" id="new-memory-caption" placeholder="যেমন: Birthday Treat! 🎂" style="width: 100%; padding: 8px; border: 1px solid #E8A5AC; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem; outline: none;">
+
+                <div style="display: flex; gap: 8px;">
+                    <button class="secondary-btn" onclick="closeAddMemoryModal()" style="flex: 1; padding: 8px;">বাতিল</button>
+                    <button class="primary-btn" onclick="saveNewMemory()" style="flex: 1; padding: 8px;">সেভ করো ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 06: Fun Awards / Certificate Section
+           ========================================== -->
+        <section id="section-6" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Jhuma's Certificates 🏆</h2>
+                    <p class="subtitle">ঝুমু রানীর স্পেশাল অফিশিয়াল সার্টিফিকেটগুলো দেখে নাও! ✨</p>
+                </div>
+
+                <div class="award-stage" id="cert-stage">
+                    <div class="award-medal-badge" id="award-icon">🏅</div>
+                    <div class="cert-header">Official Certificate of Awesomeness</div>
+                    <div class="cert-recipient">Presented to: Jhumu Rani 👑</div>
+                    <h3 id="award-title">Certificate Title</h3>
+                    <p id="award-desc">Certificate description goes here...</p>
+                    <div class="cert-footer">Signed by: The life partner : Nakib ❤️</div>
+                    <div class="award-counter" id="award-counter">1 / 7</div>
+                </div>
+
+                <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                    <button class="primary-btn" id="next-award-btn" onclick="nextAward()">পরের সার্টিফিকেট দেখি! ➡️</button>
+                    <button class="secondary-btn" onclick="goToSection(2)">⬅️ ড্যাশবোর্ডে ফিরে যাও (Hub)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 07: Fortune Cookies Bakery
+           ========================================== -->
+        <section id="section-7" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>🍪 Jhuma's Fortune Bakery</h2>
+                    <p>প্রতিটি কুকির ভেতরে লুকিয়ে আছে তোমার জন্য স্পেশাল কিছু কথা!</p>
+                </div>
+
+                <div class="fortune-grid" id="fortune-grid"></div>
+
+                <div class="modal-overlay" id="fortune-modal">
+                    <div class="fortune-slip-card">
+                        <div class="slip-top-badge">🍪 Lucky Fortune Slip</div>
+                        <div class="slip-paper">
+                            <p id="fortune-content">এখানে মেসেজ শো করবে...</p>
+                            <span class="lucky-numbers" id="lucky-numbers">Lucky Love Code: 14 • 02 • ∞</span>
+                        </div>
+                        <button class="primary-btn modal-close-btn" onclick="closeFortuneModal()">চিরকুটটি রেখে দিলাম 💖</button>
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 15px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 08: Secret Wish Vault
+           ========================================== -->
+        <section id="section-8" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box vault-main-wrapper">
+                <div class="section-header-box vault-header" style="margin-top: 15px;">
+                    <h2>Secret Wish Vault 🌙</h2>
+                    <p>Tomar sob gopon icche ekhane tara hoye thakbe.</p>
+                </div>
+
+                <div class="vault-3d-stage">
+                    <div class="vault-interior">
+                        <div class="vault-top-bar">
+                            <span class="vault-status"><i class="status-dot"></i> Vault Unlocked</span>
+                            <button onclick="lockVault3D()" class="lock-now-btn">Lock 🔒</button>
+                        </div>
+
+                        <div class="wish-input-group">
+                            <textarea id="wish-text-input" class="vault-textarea" rows="3" placeholder="Ekta icche likho, Jhuma... ✨"></textarea>
+                            <button onclick="saveAndSendWish3D()" class="vault-btn">Save Wish & Send 💖</button>
+                        </div>
+
+                        <div class="saved-wishes-wrapper">
+                            <h4>Your Wish Constellation</h4>
+                            <div id="wishes-list" class="wishes-list"></div>
+                        </div>
+                    </div>
+
+                    <div id="vault-door-box" class="vault-door-closed">
+                        <div class="vault-door-front">
+                            <div class="vault-brand">JHUMA'S VAULT</div>
+                            <div class="vault-wheel" onclick="triggerVaultUnlockFlow()" role="button" aria-label="Open vault">
+                                <div class="wheel-center"></div>
+                            </div>
+                            <div class="vault-lock-badge" onclick="triggerVaultUnlockFlow()">
+                                🔒 <span id="lock-status-text">Tap to Unlock</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 15px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="vault-popup-modal" class="modal-overlay">
+            <div class="vault-modal-card">
+                <div id="modal-content-area"></div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 09: Fun Love & Relationship Quiz
+           ========================================== -->
+        <section id="section-9" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box quiz-main-wrapper">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Fun Relationship Quiz 🎮💖</h2>
+                    <p>Let's see how well you know us, Jhumu!</p>
+                </div>
+
+                <div class="quiz-card-container">
+                    <div id="quiz-question-box" class="quiz-question-box"></div>
+                    <div id="quiz-result-box" class="quiz-result-box" style="display: none;">
+                        <h3>🎉 Quiz Completed! ✨</h3>
+                        <p id="quiz-score-text"></p>
+                        <button class="vault-btn" onclick="restartQuiz()">Play Again 🔄</button>
+                    </div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 15px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Quiz Popup -->
+        <div id="quiz-custom-modal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="modal-icon" style="font-size: 2.2rem; margin-bottom: 8px;">😅</div>
+                <h3 style="font-family: 'Playfair Display', serif; color: #5C4B43; margin-bottom: 10px;">সত্যি কথা বলব?</h3>
+                <p id="quiz-modal-msg" style="font-size: 0.9rem; color: #7A6B63; line-height: 1.5; margin-bottom: 18px;">
+                    আসলে আমি নিজেই জানি না! তাই তুমি যেটাতে ক্লিক করছো সেটাই সঠিক! 😅❤️
+                </p>
+                <button class="primary-btn" onclick="closeQuizSpecialModal()">ঠিক আছে, পরের প্রশ্ন ➡️</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 10: Scratch-to-Reveal Coupons
+           ========================================== -->
+        <section id="section-10" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box scratch-main-wrapper">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Scratch to Reveal Coupons 🎟️✨</h2>
+                    <p>Rub your finger or mouse over the cards to unlock your secret gifts!</p>
+                </div>
+
+                <div class="scratch-grid" id="scratch-cards-container"></div>
+
+                <div class="nav-buttons" style="margin-top: 20px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 11: The Jhuma's Museum (3D Gallery)
+           ========================================== -->
+        <section id="section-11" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+            <div class="content-box museum-main-wrapper">
+                <div class="section-header-box" style="margin-top: 10px;">
+                    <h2>The Jhuma's Museum 🏛️✨</h2>
+                    <p>Use Arrow Keys or Buttons to walk around and explore memories!</p>
+                </div>
+
+                <div id="museum-canvas-container" class="museum-canvas-container"></div>
+
+                <div class="museum-controls">
+                    <button class="museum-ctrl-btn" onclick="moveMuseumPlayer('forward')">⬆️ Forward</button>
+                    <div class="museum-ctrl-row">
+                        <button class="museum-ctrl-btn" onclick="moveMuseumPlayer('left')">⬅️ Left</button>
+                        <button class="museum-ctrl-btn" onclick="moveMuseumPlayer('right')">➡️ Right</button>
+                    </div>
+                    <button class="museum-ctrl-btn" onclick="moveMuseumPlayer('backward')">⬇️ Backward</button>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 15px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION: Jhuma's Q&A & Admin Panel 💬🌸
+           ========================================== -->
+        <section id="section-qna" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+
+            <div class="content-box" style="max-width: 500px; margin: 0 auto; text-align: center;">
+                <div class="section-header-box" style="margin-top: 15px;">
+                    <h2>Ask Me Anything 💬</h2>
+                    <p>ঝুমু, তোমার মনের যেকোনো প্রশ্ন এখানে লিখে পাঠাও!</p>
+                </div>
+
+                <!-- Question Submission Box (Soft-Pink) -->
+                <div style="background: #FFF5F6; border: 1.5px solid #E8A5AC; border-radius: 20px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(232,165,172,0.15); text-align: left;">
+                    <textarea id="jhuma-question-input" placeholder="এখানে তোমার প্রশ্ন লিখো..." style="width: 100%; height: 80px; border: 1px solid #E8A5AC; border-radius: 12px; padding: 12px; font-family: inherit; resize: none; outline: none; background: #fff;"></textarea>
+                    <button onclick="submitJhumaQuestion()" style="margin-top: 10px; width: 100%; background: #E8A5AC; color: #fff; border: none; padding: 10px; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;">Send Question ✨</button>
+                </div>
+
+                <!-- Q&A Feed -->
+                <div id="qna-feed-container" style="display: flex; flex-direction: column; gap: 15px; text-align: left; max-height: 350px; overflow-y: auto; padding-right: 5px;"></div>
+
+                <!-- Secret Admin Access Toggle -->
+                <div style="margin-top: 25px;">
+                    <button onclick="toggleAdminPanel()" style="background: transparent; border: none; color: #8C7A70; font-size: 0.8rem; cursor: pointer; text-decoration: underline;">Admin Login 🔒</button>
+                </div>
+
+                <!-- Hidden Admin Panel -->
+                <div id="admin-panel-box" style="display: none; margin-top: 15px; background: #F0F4F8; border: 1.5px solid #A5C4E8; border-radius: 20px; padding: 20px; text-align: left;">
+                    <h4 style="color: #2C4A6F; margin-bottom: 10px;">🔐 Admin Reply Panel</h4>
+                    <div id="admin-questions-list" style="display: flex; flex-direction: column; gap: 12px; max-height: 250px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="nav-buttons" style="margin-top: 20px; width: 100%;">
+                    <button class="secondary-btn" onclick="goToSection(2)">🏠 Back to Hub</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION: Final Question 💍
+           Will u marry me?  Yes -> Thank you + message | No -> "How dare u" screen
+           NOTE: ei section ta SHUDHU EKBAR thakbe (duplicate id / nested section korle kaj korbe na)
+           ========================================== -->
+        <section id="section-final-question" class="birthday-section">
+            <button class="back-hub-btn" onclick="goToSection(2)">⬅ Hub</button>
+
+            <div class="content-box fq-box">
+
+                <!-- VIEW 1: Question -->
+                <div class="fq-view" id="fq-view-question">
+                    <div class="fq-card">
+                        <div class="handwritten-note">
+                            <p class="handwritten-text">
+                                "প্রিয় ঝুমু,<br>
+                                আজকে তোমার এই বিশেষ দিনে শুধু জন্মদিনের শুভেচ্ছা জানাতে চাই না, বলতে চাই— তুমি আমার জীবনের সবচেয়ে সুন্দর একটা অধ্যায়। সারাজীবন এভাবেই আমার পাশে থেকো সোনা! 💖"
+                            </p>
+                        </div>
+
+                        <h2 class="fq-question">Will u marry me? 💍</h2>
+                        <div class="fq-btns">
+                            <button class="fq-yes" type="button" onclick="fqChooseYes()">Yes! ♡</button>
+                            <button class="fq-no" type="button" onclick="fqChooseNo()">No 😒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: No chaple ei screen ashbe -->
+                <div class="fq-view" id="fq-view-no" style="display: none;">
+                    <div class="fq-no-card">
+                        <div class="fq-no-emoji">😾</div>
+                        <h2 class="fq-no-title">How dare u!</h2>
+                        <p class="fq-no-text" id="fq-no-text">Go back and click <b>YES</b>! 😤💖</p>
+                        <button class="fq-back-btn" type="button" onclick="fqGoBack()">← Go back</button>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: Yes chaple Thank you + written message -->
+                <div class="fq-view" id="fq-view-yes" style="display: none;">
+                    <div class="fq-yes-card">
+                        <div class="fq-yes-emoji">🥰</div>
+                        <h2 class="fq-thanks">Thank you! 💖</h2>
+                        <p class="fq-thanks-sub">তুমি আমার জীবনের সবচেয়ে সুন্দর উত্তর</p>
+
+                        <div class="fq-letter">
+                            <h3 class="fq-letter-title">Forever &amp; Always, Jhuma ❤️</h3>
+                            <p class="fq-letter-text">
+                                জানি না সামনের দিনগুলোতে কী আছে, তবে এটুকু জানি—তোমার জীবনের সব দুঃখ-কষ্টের সমান ভাগীদার হতে চাই আমি। যখনই তোমার মন খারাপ হবে, যখন নিজেকে একা মনে হবে, ঝুমু... তুমি যেন বিনা দ্বিধায় আমাকে তোমার একমাত্র কমফোর্ট জোন ভাবতে পারো।
+                                <br><br>
+                                সারা দুনিয়া একদিকে আর তুমি আরেকদিকে—আমার কাছে সবসময় তোমাকেই বেশি গুরুত্ব দেব। আমাকে তোমার সব আবদারের ঠিকানা বানিয়ে নিয়ো। শুভ জন্মদিন, আমার রানি! 👑✨
+                            </p>
+                            <p class="fq-sign">— Nakib</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div> <!-- End of app-container -->
+
+    <!-- Custom JavaScript (type="module" chhara, nahole onclick kaj kore na) -->
+    <script src="script.js"></script>
+    <script src="final-question.js"></script>
+</body>
+</html>

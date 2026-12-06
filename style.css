@@ -1,0 +1,2227 @@
+/* ==========================================
+1. Base & Mobile Container Reset
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #2e2e2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Mobile-first App Screen Frame */
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    max-height: 850px;
+    background: #FFFDF9;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Section Switcher Logic */
+.birthday-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    background: #FFFDF9;
+}
+
+.birthday-section.active {
+    display: flex;
+}
+
+.content-box {
+    width: 100%;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================
+2. Fixed Global Music Button
+   ========================================== */
+.music-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #FFFDF9;
+    border: 1px solid #E8A5AC;
+    color: #D47B84;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.music-btn:hover {
+    background: #E8A5AC;
+    color: white;
+}
+
+/* ==========================================
+3. SECTION 01: Welcome Card Styles
+   ========================================== */
+.welcome-card {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(212, 123, 132, 0.15);
+    overflow: hidden;
+    border: 1px solid #E8D8C8;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin: 0 auto;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #7A6B63;
+    border-bottom: 1px solid #FAF6F0;
+    background: #FFFDF9;
+}
+
+.card-dots {
+    letter-spacing: 2px;
+    color: #B5A496;
+}
+
+.card-photo-frame {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #FFEFF1 0%, #F7EFE5 100%);
+    border-top: 1px solid #F3ECE1;
+    border-bottom: 1px solid #F3ECE1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+}
+
+.photo-placeholder {
+    text-align: center;
+    color: #D47B84;
+}
+
+.photo-placeholder span {
+    font-size: 2.8rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.photo-placeholder p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #8C7A6B;
+    margin: 0;
+}
+
+.photo-placeholder small {
+    font-size: 0.72rem;
+    color: #B5A496;
+}
+
+.card-caption {
+    padding: 15px 18px 8px 18px;
+    text-align: center;
+}
+
+.romantic-title {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #8C7A6B;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.card-actions {
+    padding: 0 18px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding-top: 5px;
+    border-top: 1px solid #FAF6F0;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #7A6B63;
+    transition: transform 0.15s ease;
+    padding: 4px;
+}
+
+.icon-btn span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #D47B84;
+}
+
+.icon-btn:active {
+    transform: scale(1.3);
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: floatUp 0.8s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.6); opacity: 1; }
+    100% { transform: translateY(-80px) scale(1.4); opacity: 0; }
+}
+
+.comment-section {
+    width: 100%;
+    background: #FAF6F0;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.comment-section.show {
+    display: flex;
+}
+
+.comment-section input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #D9C9BC;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    outline: none;
+    background: #FFF;
+}
+
+.post-btn {
+    align-self: flex-end;
+    background: #E8A5AC;
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.comment-list {
+    max-height: 60px;
+    overflow-y: auto;
+    font-size: 0.78rem;
+    color: #7A6B63;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.comment-item {
+    background: #FFF;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Buttons */
+.primary-btn {
+    background: #E8A5AC;
+    color: white;
+    border: none;
+    padding: 11px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.primary-btn:hover {
+    background: #d4939a;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.pulse-anim {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* ==========================================
+4. SECTION 02: Dashboard Hub Styles
+   ========================================== */
+.dashboard-box {
+    padding: 12px 15px !important;
+    max-width: 100% !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.dashboard-header h2 {
+    font-size: 1.25rem;
+    color: #5C4B43;
+    margin-bottom: 2px;
+}
+
+.dashboard-header p {
+    font-size: 0.76rem;
+    color: #8C7A6B;
+    margin-bottom: 6px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #E8D8C8;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 3px;
+}
+
+#hub-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #E8A5AC, #D47B84);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.dashboard-header small {
+    font-size: 0.68rem;
+    color: #A69586;
+}
+
+/* Refined Dashboard Grid to prevent bottom card cutting */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 4px 4px 60px 4px; /* নিচের প্যাডিং আরও একটু বাড়িয়ে দেওয়া হলো যাতে স্ক্রল করলে শেষ কার্ডটা পুরোপুরি উপরে ভেসে থাকে */
+}
+
+/* শেষ রিং রিভিল কার্ডটি যেহেতু একদম নিচে একা থাকে, তাই একে দুই কলাম জুড়ে মাঝখানে সুন্দরভাবে বসিয়ে দেওয়ার জন্য: */
+/* ==========================================
+   Special Ring Reveal Hub Card Final Fix
+   ========================================== */
+.hub-card.special-ring-card {
+    grid-column: span 2; /* পুরো দুই কলাম জুড়ে থাকবে */
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFF0F3 100%);
+    border: 2px solid #E8A5AC;
+    position: relative;
+    overflow: hidden;
+    padding: 12px 10px; /* প্যাডিং ঠিকঠাক রাখা হলো যাতে চ্যাপ্টা না হয় */
+    min-height: 70px; /* কার্ডের একটা সুন্দর উচ্চতা নিশ্চিত করা হলো */
+    display: flex;
+    flex-direction: row; /* আইকন এবং লেখা পাশাপাশি বা সুন্দর লেআউটে থাকবে */
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(212, 123, 132, 0.2);
+    animation: ringCardGlow 2s infinite alternate;
+}
+
+@keyframes ringCardGlow {
+    0% {
+        box-shadow: 0 4px 15px rgba(212, 123, 132, 0.2);
+        border-color: #E8A5AC;
+    }
+    100% {
+        box-shadow: 0 6px 25px rgba(212, 123, 132, 0.5), 0 0 10px rgba(255, 215, 0, 0.4);
+        border-color: #D4AF37;
+    }
+}
+
+.hub-card.special-ring-card::after {
+    content: '✨';
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    font-size: 0.85rem;
+    animation: bounceBadge 1s infinite alternate;
+}
+.hub-card {
+    background: #FFFFFF;
+    border: 1px solid #E8D8C8;
+    border-radius: 12px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.hub-card:hover {
+    transform: translateY(-2px);
+    border-color: #E8A5AC;
+    background: #FFF5F6;
+}
+
+.hub-icon {
+    font-size: 1.5rem;
+}
+
+.hub-title {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #5C4B43;
+}
+
+.hub-title small {
+    font-size: 0.62rem;
+    color: #D47B84;
+}
+
+.locked-card {
+    background: #FAF6F0;
+    border: 1px dashed #D9C9BC;
+    opacity: 0.8;
+}
+
+.secondary-btn {
+    background: #FAF6F0;
+    border: 1px solid #D9C9BC;
+    color: #7A6B63;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.secondary-btn:hover {
+    background: #E8D8C8;
+}
+
+.nav-buttons {
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+/* Fixed Back to Hub Button */
+.back-hub-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #FFFDF9;
+    border: 1px solid #E8A5AC;
+    color: #D47B84;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.back-hub-btn:hover {
+    background: #E8A5AC;
+    color: white;
+}
+
+/* Custom Cute Note Modal Styles */
+
+
+/* ==========================================
+   Fixed Modal Overlay & Slip Card Styles
+   ========================================== */
+.modal-overlay {
+    position: absolute; /* তোমার অ্যাপ কন্টেইনারের ভেতরে একদম ফিক্সড থাকবে */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(92, 75, 67, 0.6); /* পেছনে হালকা ব্লার ও অন্ধকার লুক */
+    backdrop-filter: blur(4px);
+    display: none; /* ডিফল্টভাবে লুকিয়ে থাকবে */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* সবার উপরে শো করবে */
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex !important; /* যখন ওপেন হবে তখন ফ্লেক্স হয়ে মাঝখানে আসবে */
+}
+
+.fortune-slip-card {
+    background: #FFFDF9;
+    border: 2px solid #D4AF37;
+    border-radius: 18px;
+    padding: 22px 18px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 10000;
+}
+
+.slip-top-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #B5895A;
+    margin-bottom: 12px;
+}
+
+.slip-paper {
+    background: #FFFFFF;
+    border-top: 3px solid #D47B84;
+    border-bottom: 3px solid #D47B84;
+    border-left: 1px dashed #E8D8C8;
+    border-right: 1px dashed #E8D8C8;
+    padding: 16px 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.slip-paper p {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #5C4B43;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.lucky-numbers {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    color: #D47B84;
+    font-weight: 600;
+    border-top: 1px dotted #E8D8C8;
+    padding-top: 6px;
+}
+
+/* ==========================================
+   SECTION 04: Open When Letters Styles
+   ========================================== */
+.section-header-box {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.envelope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.envelope-card {
+    background: #FFFFFF;
+    border: 1px solid #E8D8C8;
+    border-radius: 14px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.envelope-card:hover {
+    transform: translateY(-3px);
+    border-color: #E8A5AC;
+    background: #FFF5F6;
+}
+
+.env-icon {
+    font-size: 2rem;
+}
+
+.env-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5C4B43;
+    line-height: 1.3;
+}
+
+/* Letter Reading Modal Styles */
+.letter-card {
+    background: #FFFDF9;
+    border: 2px solid #E8A5AC;
+    border-radius: 20px;
+    padding: 25px 20px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(212, 123, 132, 0.3);
+    animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.letter-stamp {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.letter-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #E8D8C8;
+    padding-bottom: 8px;
+}
+
+.letter-card p {
+    font-size: 0.88rem;
+    color: #7A6B63;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-align: left;
+    background: #FFF5F6;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #F3ECE1;
+}
+
+/* ==========================================
+   SECTION 05: Memory Lane (Polaroid Camera Wall)
+   ========================================== */
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.polaroid-frame {
+    background: #FFFFFF;
+    padding: 8px 8px 12px 8px;
+    border-radius: 8px;
+    border: 1px solid #E8D8C8;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.polaroid-frame:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.polaroid-frame:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.polaroid-frame:hover {
+    transform: scale(1.04) rotate(0deg);
+    box-shadow: 0 8px 20px rgba(212, 123, 132, 0.2);
+    border-color: #E8A5AC;
+}
+
+.polaroid-photo-area {
+    width: 100%;
+    height: 125px;
+    background: #FAF6F0;
+    border: 1.5px dashed #D9C9BC;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #A69586;
+    overflow: hidden;
+    position: relative;
+}
+
+.polaroid-photo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.cam-icon {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+.polaroid-photo-area small {
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.polaroid-caption {
+    margin-top: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #5C4B43;
+    text-align: center;
+}
+
+#memory-modal input[type="text"] {
+    background: #FFF5F6;
+    color: #5C4B43;
+}
+
+/* ==========================================
+   SECTION 06: Official Certificate & Medal Styles
+   ========================================== */
+.award-stage {
+    background: #FFFDF9;
+    border: 4px double #D4AF37;
+    border-radius: 15px;
+    padding: 25px 15px;
+    margin: 10px 0 15px 0;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 330px;
+    position: relative;
+    overflow: hidden;
+    animation: certPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes certPop {
+    0% { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.award-medal-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 3rem;
+    background: #FFF8E7;
+    border: 2px solid #D4AF37;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: medalSpin 0.6s ease;
+}
+
+@keyframes medalSpin {
+    0% { transform: scale(0) rotate(-180deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.cert-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8C7A6B;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.cert-recipient {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #D47B84;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.award-stage h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.award-stage p {
+    font-size: 0.82rem;
+    color: #7A6B63;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    background: #FFF5F6;
+    padding: 10px 12px;
+    border-radius: 8px;
+    width: 100%;
+    border: 1px dashed #E8A5AC;
+}
+
+.cert-footer {
+    font-size: 0.7rem;
+    color: #A69586;
+    font-style: italic;
+    border-top: 1px solid #E8D8C8;
+    padding-top: 6px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.award-counter {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7A6B63;
+    background: #FAF6F0;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   Special Ring Reveal Hub Card Styles
+   ========================================== */
+.hub-card.special-ring-card {
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFF0F3 100%);
+    border: 2px solid #E8A5AC;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(212, 123, 132, 0.2);
+    animation: ringCardGlow 2s infinite alternate;
+}
+
+@keyframes ringCardGlow {
+    0% {
+        box-shadow: 0 4px 15px rgba(212, 123, 132, 0.2);
+        border-color: #E8A5AC;
+    }
+    100% {
+        box-shadow: 0 6px 25px rgba(212, 123, 132, 0.5), 0 0 10px rgba(255, 215, 0, 0.4);
+        border-color: #D4AF37;
+    }
+}
+
+.hub-card.special-ring-card::after {
+    content: '✨';
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 0.85rem;
+    animation: bounceBadge 1s infinite alternate;
+}
+/* ==========================================
+   Fortune Cookies Styles
+   ========================================== */
+.fortune-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 350px;
+    margin: 10px auto;
+}
+
+.fortune-cookie-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E8D8C8;
+    border-radius: 14px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.fortune-cookie-card:hover {
+    transform: translateY(-3px);
+    border-color: #E8A5AC;
+    background: #FFF5F6;
+}
+
+.cookie-img-wrap {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.cookie-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+}
+
+.fortune-cookie-card:active .cookie-icon {
+    transform: scale(1.2) rotate(15deg);
+}
+
+.cookie-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5C4B43;
+}
+/* ==========================================
+   Universal Modal Overlay & Card Fix
+   ========================================== */
+.modal-overlay {
+    position: absolute; /* অ্যাপ কন্টেইনারের ভেতরে একদম ফিক্সড বা অ্যাবসুলুট থাকবে */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(92, 75, 67, 0.6); /* হালকা ব্লার ও অন্ধকার ব্যাকগ্রাউন্ড */
+    backdrop-filter: blur(4px);
+    display: none; /* ডিফল্টভাবে লুকিয়ে থাকবে */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* সবার উপরে শো করবে */
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal-overlay.show {
+    display: flex !important; /* ওপেন হলে একদম মাঝখানে চলে আসবে */
+}
+
+/* মেমোরি লেন এবং অন্যান্য সমস্ত মডাল কার্ডের কমন স্টাইল */
+.modal-card, .letter-card, .fortune-slip-card {
+    background: #FFFDF9;
+    border: 2px solid #E8A5AC;
+    border-radius: 18px;
+    padding: 22px 18px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 10000;
+}
+
+/* মেমোরি লেনের মডালের ভেতরের ইনপুট ও লেআউট সুন্দর রাখার জন্য */
+#memory-modal .modal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+#memory-modal .modal-card h3 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+#memory-modal .modal-card p {
+    font-size: 0.8rem;
+    color: #8C7A6B;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+#memory-modal input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #E8D8C8;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: #FFF5F6;
+    color: #5C4B43;
+    outline: none;
+}
+.character-stage {
+    background: #FFFFFF;
+    border: 1px solid #E8D8C8;
+    border-radius: 20px;
+    padding: 20px 15px;
+    margin: 10px auto;
+    box-shadow: 0 8px 25px rgba(212, 123, 132, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+}
+
+.character-avatar {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #FAF6F0 0%, #FFEFF1 100%);
+    border: 3px solid #E8A5AC;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 6px 15px rgba(232, 165, 172, 0.25);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.character-avatar:active {
+    transform: scale(0.9);
+}
+/* ==========================================
+   Fix for Section Header, Speech Bubble & Poke Button
+   ========================================== */
+.section-header-box {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-header-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.section-header-box p {
+    font-size: 0.82rem;
+    color: #8C7A6B;
+}
+
+.speech-bubble {
+    position: relative;
+    background: #FFF5F6;
+    border: 1.5px solid #E8A5AC;
+    border-radius: 15px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #5C4B43;
+    min-height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #E8A5AC transparent transparent;
+}
+
+.poke-btn {
+    background-color: #FAF6F0;
+    border: 1px solid #D9C9BC;
+    color: #7A6B63;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.poke-btn:hover {
+    background-color: #E8A5AC;
+    color: white;
+    border-color: #E8A5AC;
+}
+/* ==========================================================
+   WISH VAULT: Midnight Rose-Gold
+   style.css theke "Wish Vault Styling" heading er niche theke
+   file er ekdom shesh porjonto SOB delete kore eta paste koro.
+   (purano duplicate vault + "Layout Fix" block gulo eta diye replace hobe)
+   ========================================================== */
+
+/* Palette: midnight plum #1a0b2e, deep wine #3b1a3f, rose gold #e8b4a0,
+   champagne #ffe7c2, blush #ffc9d6 */
+
+#section-8.birthday-section {
+    background: linear-gradient(180deg, #1a0b2e 0%, #2c1236 55%, #3b1a3f 100%);
+}
+#section-8 .section-header-box h2 { color: #ffe7c2; }
+#section-8 .section-header-box p  { color: rgba(255, 231, 194, 0.7); }
+#section-8 .secondary-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 201, 214, 0.3);
+    color: #ffd9e2;
+}
+#section-8 .secondary-btn:hover { background: rgba(255, 201, 214, 0.18); }
+
+.vault-main-wrapper { max-width: 480px; margin: 0 auto; text-align: center; }
+.vault-header { margin-top: 15px; }
+
+/* ---------- Stage (starry night) ---------- */
+.vault-3d-stage {
+    position: relative;
+    width: 100%;
+    min-height: 470px;
+    margin-top: 12px;
+    border-radius: 26px;
+    overflow: hidden;
+    perspective: 1200px;
+    border: 1px solid rgba(232, 180, 160, 0.45);
+    background: radial-gradient(120% 80% at 50% 0%, #4b2150 0%, #1f1038 55%, #0d0818 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(232, 180, 160, 0.12);
+}
+.vault-3d-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 78% 14%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 60% 55%, #ffd9e8, transparent),
+        radial-gradient(1px 1px at 30% 78%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 90% 72%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 35%, #ffe7c2, transparent);
+    animation: starTwinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* ---------- Double door ---------- */
+#vault-door-box {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: visible;
+    transform-style: preserve-3d;
+    transition: visibility 0s;
+}
+#vault-door-box::before,
+#vault-door-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 14px),
+        linear-gradient(160deg, #f6c9c1 0%, #d98fa0 45%, #a8567d 100%);
+    box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.25);
+    transition: transform 1.3s cubic-bezier(0.77, 0, 0.175, 1);
+}
+#vault-door-box::before { left: 0;  transform-origin: left center;  border-right: 2px solid rgba(255, 231, 194, 0.85); }
+#vault-door-box::after  { right: 0; transform-origin: right center; border-left:  2px solid rgba(255, 231, 194, 0.85); }
+
+#vault-door-box.vault-door-open { pointer-events: none; visibility: hidden; transition: visibility 0s 1.3s; }
+#vault-door-box.vault-door-open::before { transform: rotateY(-105deg); }
+#vault-door-box.vault-door-open::after  { transform: rotateY(105deg); }
+
+.vault-door-front {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.5s ease, transform 0.8s ease;
+}
+.vault-door-open .vault-door-front { opacity: 0; transform: scale(0.6); }
+
+.vault-brand {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 6px 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffe7c2;
+    background: rgba(40, 12, 40, 0.6);
+    border: 1px solid rgba(255, 231, 194, 0.6);
+    border-radius: 20px;
+}
+
+.vault-wheel {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 4px solid #fff5e1;
+    background: conic-gradient(#fff1d0, #e6b86a, #fff1d0, #c9964a, #fff1d0, #e6b86a, #fff1d0, #c9964a, #fff1d0);
+    box-shadow: 0 10px 25px rgba(60, 10, 50, 0.45), 0 0 0 8px rgba(255, 255, 255, 0.18), inset 0 0 12px rgba(120, 70, 20, 0.45);
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: wheelGlow 2.6s ease-in-out infinite;
+}
+.vault-wheel:hover  { transform: rotate(40deg); }
+.vault-wheel:active { transform: rotate(360deg); }
+@keyframes wheelGlow {
+    0%, 100% { box-shadow: 0 10px 25px rgba(60, 10, 50, 0.45), 0 0 0 8px rgba(255, 255, 255, 0.18), inset 0 0 12px rgba(120, 70, 20, 0.45); }
+    50%      { box-shadow: 0 10px 25px rgba(60, 10, 50, 0.45), 0 0 0 12px rgba(255, 231, 194, 0.28), 0 0 30px rgba(255, 201, 214, 0.6), inset 0 0 12px rgba(120, 70, 20, 0.45); }
+}
+.wheel-center {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #fff5e1;
+    background: radial-gradient(circle at 35% 30%, #ffd3dc, #c95f86);
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6);
+}
+.wheel-center::after { content: '♥'; color: #fff; font-size: 1.3rem; }
+
+.vault-lock-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(40, 12, 40, 0.55);
+    border: 1px solid rgba(255, 231, 194, 0.6);
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+}
+.vault-lock-badge:hover { background: rgba(40, 12, 40, 0.8); }
+
+/* ---------- Interior ---------- */
+.vault-interior {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    overflow-y: auto;
+    color: #fbe9f0;
+}
+
+.vault-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 201, 214, 0.2);
+    font-size: 0.82rem;
+}
+.vault-status { display: inline-flex; align-items: center; gap: 8px; color: #d7ffe3; font-weight: 600; }
+.status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #5cff9a;
+    box-shadow: 0 0 10px #5cff9a;
+}
+.lock-now-btn {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: #ffe7c2;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 231, 194, 0.4);
+}
+.lock-now-btn:hover { background: rgba(255, 231, 194, 0.18); }
+
+.wish-input-group { display: flex; flex-direction: column; gap: 8px; }
+
+.vault-textarea {
+    width: 100%;
+    padding: 12px;
+    resize: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 201, 214, 0.35);
+    border-radius: 14px;
+    outline: none;
+}
+.vault-textarea::placeholder { color: rgba(255, 255, 255, 0.5); }
+.vault-textarea:focus { border-color: #ffc9d6; box-shadow: 0 0 14px rgba(255, 201, 214, 0.35); }
+
+.vault-btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #3b1a3f;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffe7c2, #f2b6a6 55%, #eb9bb4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.vault-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(235, 155, 180, 0.45); }
+
+.saved-wishes-wrapper { flex: 1; min-height: 0; }
+.saved-wishes-wrapper h4 {
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: #ffe7c2;
+}
+.wishes-list { display: flex; flex-direction: column; gap: 8px; }
+
+.wish-item-card {
+    position: relative;
+    padding: 10px 12px 10px 38px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 201, 214, 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    animation: wishIn 0.4s ease;
+}
+.wish-item-card::before { content: '⭐'; position: absolute; left: 12px; top: 10px; font-size: 0.95rem; }
+.wish-item-date { display: block; margin-top: 4px; font-size: 0.7rem; color: rgba(255, 231, 194, 0.6); }
+@keyframes wishIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* wish save korle star uthe jabe */
+.wish-star {
+    position: absolute;
+    bottom: 90px;
+    z-index: 4;
+    font-size: 1.2rem;
+    pointer-events: none;
+    opacity: 0;
+    animation: starRise 1.4s ease-out forwards;
+}
+@keyframes starRise {
+    0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-300px) scale(1.4); }
+}
+
+/* ---------- Password / Forgot popup ---------- */
+.vault-modal-card {
+    width: 90%;
+    max-width: 340px;
+    padding: 22px 20px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(160deg, #2a1440, #1a0d2b);
+    border: 1px solid rgba(255, 231, 194, 0.55);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(232, 180, 160, 0.15);
+}
+.vault-modal-card h3 { margin-bottom: 8px; font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #ffe7c2; }
+.vault-modal-card p  { margin-bottom: 14px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+.vault-modal-card b  { color: #ffd9e2; }
+
+.modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 201, 214, 0.4);
+    border-radius: 10px;
+    outline: none;
+}
+.modal-input:focus { border-color: #ffc9d6; box-shadow: 0 0 12px rgba(255, 201, 214, 0.3); }
+
+.forgot-link { display: inline-block; margin-top: 10px; font-size: 0.78rem; color: #ffc9d6; text-decoration: underline; cursor: pointer; }
+
+.question-btn {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 201, 214, 0.3);
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+.question-btn:hover { background: #eb9bb4; color: #2a1440; border-color: #eb9bb4; }
+
+.vault-btn:focus-visible, .lock-now-btn:focus-visible, .question-btn:focus-visible,
+.vault-wheel:focus-visible, .vault-lock-badge:focus-visible { outline: 2px solid #ffe7c2; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .vault-3d-stage::before, .vault-wheel, .wish-item-card, .wish-star { animation: none; }
+    #vault-door-box::before, #vault-door-box::after { transition-duration: 0.01s; }
+}
+/* ==========================================
+   Fun Quiz Section Styling
+   ========================================== */
+.quiz-main-wrapper {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.quiz-card-container {
+    background: #FFFFFF;
+    border: 2px solid #E8A5AC;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.15);
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.quiz-question-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.quiz-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz-option-btn {
+    background: #FFF5F6;
+    border: 1.5px solid #E8D5C4;
+    color: #5C4B43;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.quiz-option-btn:hover {
+    background: #E8A5AC;
+    color: white;
+    border-color: #E8A5AC;
+    transform: translateY(-2px);
+}
+
+.quiz-option-btn.correct {
+    background: #4CAF50 !important;
+    color: white !important;
+    border-color: #4CAF50 !important;
+}
+
+.quiz-option-btn.wrong {
+    background: #F44336 !important;
+    color: white !important;
+    border-color: #F44336 !important;
+}
+
+.quiz-progress-text {
+    font-size: 0.78rem;
+    color: #9C8A7E;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.quiz-result-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.quiz-result-box p {
+    font-size: 0.9rem;
+    color: #7A6B63;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+/* ==========================================
+   Fun Quiz Section Styling
+   ========================================== */
+.quiz-main-wrapper {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.quiz-card-container {
+    background: #FFFFFF;
+    border: 2px solid #E8A5AC;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.15);
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.quiz-question-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.quiz-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz-option-btn {
+    background: #FFF5F6;
+    border: 1.5px solid #E8D5C4;
+    color: #5C4B43;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    width: 100%;
+}
+
+.quiz-option-btn:hover {
+    background: #E8A5AC;
+    color: white;
+    border-color: #E8A5AC;
+    transform: translateY(-2px);
+}
+
+.quiz-option-btn.correct {
+    background: #4CAF50 !important;
+    color: white !important;
+    border-color: #4CAF50 !important;
+}
+
+.quiz-option-btn.wrong {
+    background: #F44336 !important;
+    color: white !important;
+    border-color: #F44336 !important;
+}
+
+.quiz-progress-text {
+    font-size: 0.78rem;
+    color: #9C8A7E;
+    margin-bottom: 10px;
+    display: block;
+}
+/* ==========================================
+   Fun Quiz Section (Premium UI Styling)
+   ========================================== */
+.quiz-main-wrapper {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.quiz-card-container {
+    background: #FFFFFF;
+    border: 2px solid #F5D6D9;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 15px 35px rgba(232, 165, 172, 0.18);
+    margin-top: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* একটা হালকা ডেকোরেটিভ ব্যাকগ্রাউন্ড গ্লো */
+.quiz-card-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #E8A5AC, #F3C6CB, #E6C567);
+}
+
+.quiz-progress-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #D47B84;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    display: inline-block;
+    background: #FFF5F6;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.quiz-question-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+    line-height: 1.45;
+    font-weight: 700;
+}
+
+.quiz-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option-btn {
+    background: #FAF6F0;
+    border: 1.5px solid #E8D8C8;
+    color: #5C4B43;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.quiz-option-btn:hover {
+    background: #FFF5F6;
+    color: #D47B84;
+    border-color: #E8A5AC;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(232, 165, 172, 0.2);
+}
+
+.quiz-option-btn.correct {
+    background: #E8F8EC !important;
+    color: #2E7D32 !important;
+    border-color: #A5D6A7 !important;
+    font-weight: 600;
+}
+
+.quiz-option-btn.wrong {
+    background: #FFEBEE !important;
+    color: #C62828 !important;
+    border-color: #EF9A9A !important;
+    font-weight: 600;
+}
+
+.quiz-result-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.quiz-result-box p {
+    font-size: 0.9rem;
+    color: #7A6B63;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    background: #FFF5F6;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px dashed #E8A5AC;
+}
+/* ==========================================
+   Quiz Result Celebration / Upset Animation
+   ========================================== */
+.quiz-result-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.falling-emoji {
+    position: absolute;
+    top: -30px;
+    font-size: 1.5rem;
+    animation: fallDown 1.5s ease-in-out forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes fallDown {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(220px) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* ==========================================
+   Section 11: Scratch Cards Styling
+   ========================================== */
+.scratch-main-wrapper {
+    max-width: 440px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.scratch-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* রিয়েল 3D ফিজিক্যাল কার্ড ফিল */
+.scratch-card-box {
+    background: linear-gradient(135deg, #FFF9F5 0%, #FFF0EE 100%);
+    border: 2px solid #E8A5AC;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scratch-card-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(232, 165, 172, 0.3);
+}
+
+.scratch-inner-content {
+    text-align: center;
+    padding: 15px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px dashed #E8D5C4;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.scratch-inner-content h4 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.scratch-inner-content p {
+    font-size: 0.85rem;
+    color: #7A6B63;
+    margin: 0;
+}
+
+/* ক্যানভাস স্ক্র্যাচ ওভারলে (রিয়েল স্ক্র্যাচ ফিল) */
+.scratch-canvas-wrapper {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.scratch-canvas-wrapper:active {
+    cursor: grabbing;
+}
+
+.scratch-canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+/* ==========================================
+   Section 11: Scratch Cards Fixed Styling
+   ========================================== */
+.scratch-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.scratch-card-box {
+    background: #FFF9F5;
+    border: 2px solid #E8A5AC;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.scratch-inner-content {
+    text-align: center;
+    padding: 20px 15px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px dashed #E8D5C4;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.scratch-inner-content h4 {
+    font-family: 'Playfair Display', serif;
+    color: #5C4B43;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.scratch-inner-content p {
+    font-size: 0.85rem;
+    color: #7A6B63;
+    margin: 0;
+}
+
+/* ক্যানভাস ওভারলে যা টেক্সট ঢেকে রাখবে */
+.scratch-canvas-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: grab;
+    z-index: 5;
+}
+
+.scratch-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+/* ==========================================
+   Section 12: The Jhuma's Museum Styling
+   ========================================== */
+.museum-main-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.museum-canvas-container {
+    width: 100%;
+    height: 320px;
+    background: #1a1a1a;
+    border-radius: 18px;
+    border: 2px solid #E8A5AC;
+    margin-top: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.museum-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.museum-ctrl-row {
+    display: flex;
+    gap: 15px;
+}
+
+.museum-ctrl-btn {
+    background: #FFF5F6;
+    border: 1.5px solid #E8A5AC;
+    color: #5C4B43;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.museum-ctrl-btn:hover {
+    background: #E8A5AC;
+    color: #FFFFFF;
+}
+/* ==========================================
+   Hero Insta Post 2-Second Image Slider
+   ========================================== */
+.insta-image-box {
+    position: relative;
+    width: 100%;
+    height: 290px; /* ছবির উচ্চতা অনুযায়ী অ্যাডজাস্ট করতে পারো */
+    overflow: hidden;
+    background: #FDF2F4;
+    cursor: pointer;
+    user-select: none;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ছবি চ্যাপ্টা না হয়ে সুন্দরভাবে ফ্রেমে ফিট হবে */
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide-caption-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(4px);
+    color: #5C4B43;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* বড় হার্ট ওভারলে যেন সব ছবির ওপরে দেখায় */
+#big-heart-overlay {
+    z-index: 10;
+}
+
+/* Google Handwritten Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+
+.final-question-container {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 25px 20px;
+    background: #FFFBF7;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.15);
+    box-sizing: border-box;
+}
+
+/* Handwritten Note Style */
+.handwritten-note {
+    background: #FFFDF9;
+    border: 1px dashed #E8A5AC;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    text-align: left;
+    transform: rotate(-1deg); /* Slight natural tilt */
+}
+
+.handwritten-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #5C4B43;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Question & Buttons */
+.question-box h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #2C4A6F;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #E8A5AC, #C8858C);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(232, 165, 172, 0.3);
+    transition: 0.2s;
+}
+
+.yes-btn:active {
+    transform: scale(0.95);
+}
+
+.no-btn {
+    background: #F4ECE6;
+    color: #7A6B63;
+    border: 1px solid #E2D4CC;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Result Letter After YES */
+#final-love-letter {
+    display: none;
+    animation: fadeIn 0.8s ease-in-out;
+    text-align: left;
+    background: #FFF5F6;
+    border: 1.5px solid #E8A5AC;
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 15px;
+}
+
+.love-letter-text {
+    font-size: 0.92rem;
+    color: #5C4B43;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ==========================================================
+   FINAL QUESTION  (Will u marry me?  Yes / No)
+   index.html e <link rel="stylesheet" href="final-question.css"> diye add kora ache
+   ========================================================== */
+
+.fq-box { max-width: 400px; margin: auto; padding-top: 34px; }  /* auto = vertically + horizontally center, padding = Hub button er niche */
+.fq-view { width: 100%; }
+.fq-view.pop { animation: fqPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+/* ---------- 1) Question ---------- */
+.fq-card {
+    padding: 25px 20px;
+    background: #FFFBF7;
+    border: 1px solid #F3E4DA;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.18);
+    text-align: center;
+}
+#section-final-question .handwritten-note { margin-bottom: 24px; }
+.fq-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #5C4B43;
+    margin-bottom: 20px;
+}
+.fq-btns { display: flex; justify-content: center; gap: 16px; }
+
+.fq-yes, .fq-no {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.fq-yes {
+    background: linear-gradient(135deg, #E8A5AC, #C8858C);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 16px rgba(232, 165, 172, 0.45);
+    animation: fqPulse 1.8s ease-in-out infinite;
+}
+.fq-yes:hover { transform: translateY(-2px) scale(1.04); }
+.fq-yes:active { transform: scale(0.95); }
+.fq-no {
+    background: #F4ECE6;
+    color: #7A6B63;
+    border: 1px solid #E2D4CC;
+}
+.fq-no:active { transform: scale(0.95); }
+
+/* ---------- 2) "How dare u" screen ---------- */
+.fq-no-card {
+    padding: 36px 22px;
+    background: linear-gradient(160deg, #FFF3F3, #FFD9DE);
+    border: 2px solid #E8A5AC;
+    border-radius: 24px;
+    box-shadow: 0 12px 34px rgba(212, 123, 132, 0.3);
+    text-align: center;
+}
+.fq-no-emoji { display: inline-block; font-size: 4.2rem; animation: fqShake 0.6s ease-in-out; }
+.fq-no-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #B83245;
+    margin: 8px 0 10px;
+}
+.fq-no-text { font-size: 1.05rem; line-height: 1.7; color: #5C4B43; margin-bottom: 24px; }
+.fq-no-text b { color: #D47B84; font-size: 1.25rem; letter-spacing: 1px; }
+.fq-back-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #E8A5AC, #C8858C);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(232, 165, 172, 0.45);
+}
+.fq-back-btn:active { transform: scale(0.95); }
+
+/* ---------- 3) Thank you + written message ---------- */
+.fq-yes-card {
+    padding: 28px 20px;
+    background: #FFFBF7;
+    border: 2px solid #E8A5AC;
+    border-radius: 24px;
+    box-shadow: 0 12px 34px rgba(232, 165, 172, 0.3);
+    text-align: center;
+}
+.fq-yes-emoji { font-size: 3.4rem; animation: fqBeat 1.2s ease-in-out infinite; display: inline-block; }
+.fq-thanks {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #D47B84;
+    margin: 6px 0 4px;
+}
+.fq-thanks-sub { font-size: 0.9rem; color: #8C7A6B; margin-bottom: 16px; }
+.fq-letter {
+    text-align: left;
+    padding: 20px;
+    background: #FFF5F6;
+    border: 1.5px solid #E8A5AC;
+    border-radius: 16px;
+}
+.fq-letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #5C4B43;
+    margin-bottom: 10px;
+}
+.fq-letter-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #5C4B43;
+}
+.fq-sign { text-align: right; font-weight: 700; color: #D47B84; margin-top: 8px; }
+
+/* ---------- Emoji rain (Yes chaple) ---------- */
+.fq-rain {
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    animation: fqRain linear forwards;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fqPop { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fqPulse {
+    0%, 100% { box-shadow: 0 6px 16px rgba(232, 165, 172, 0.4); }
+    50% { box-shadow: 0 6px 26px rgba(232, 165, 172, 0.85); }
+}
+@keyframes fqShake {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(-14deg) scale(1.1); }
+    30% { transform: rotate(14deg) scale(1.1); }
+    45% { transform: rotate(-10deg); }
+    60% { transform: rotate(10deg); }
+    75% { transform: rotate(-5deg); }
+}
+@keyframes fqBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes fqRain {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(var(--fall)) rotate(300deg); opacity: 0.2; }
+}
