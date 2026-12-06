@@ -2078,50 +2078,134 @@ body {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
-/* ==========================================================
-   FINAL QUESTION  (Will u marry me?  Yes / No)
-   index.html e <link rel="stylesheet" href="final-question.css"> diye add kora ache
-   ========================================================== */
+/* ==========================================
+   PAPER-STYLE LETTER DESIGN & FINAL QUESTION
+   ========================================== */
 
-.fq-box { max-width: 400px; margin: auto; padding-top: 34px; }  /* auto = vertically + horizontally center, padding = Hub button er niche */
-.fq-view { width: 100%; }
-.fq-view.pop { animation: fqPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
 
-/* ---------- 1) Question ---------- */
-.fq-card {
-    padding: 25px 20px;
-    background: #FFFBF7;
-    border: 1px solid #F3E4DA;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(232, 165, 172, 0.18);
-    text-align: center;
+.fq-box { max-width: 440px; margin: auto; padding-top: 24px; padding-bottom: 40px; }
+.fq-view { width: 100%; animation: fqPop 0.4s ease-out; }
+
+/* --- Paper Letter Card Style (Inspired by handwritten aesthetic) --- */
+.paper-letter-card {
+    background: #FFFDF9;
+    border: 1.5px dashed #E8A5AC;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 12px 35px rgba(232, 165, 172, 0.22);
+    position: relative;
+    background-image: linear-gradient(#FDF8F5 1px, transparent 1px);
+    background-size: 100% 28px;
 }
-#section-final-question .handwritten-note { margin-bottom: 24px; }
+
+.paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #F3E4DA;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.paper-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #C8858C;
+    text-align: center;
+    margin: 0;
+}
+
+.paper-heart { font-size: 1.4rem; }
+
+.handwriting-font {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    line-height: 1.75;
+    color: #4A3B32;
+    text-align: left;
+}
+
+.paper-sign {
+    margin-top: 20px;
+    text-align: right;
+    font-family: 'Caveat', cursive;
+    font-size: 1.45rem;
+    color: #B83245;
+}
+
+.ready-action-box {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 15px;
+    border-top: 1px solid #F3E4DA;
+}
+
+.ready-prompt {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #5C4B43;
+    margin-bottom: 12px;
+}
+
+/* --- Suspense Screen --- */
+.suspense-card {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.heart-beat-icon {
+    font-size: 4rem;
+    animation: fqBeat 0.9s infinite ease-in-out;
+    margin-bottom: 15px;
+}
+
+.suspense-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #B83245;
+    margin-bottom: 8px;
+}
+
+.suspense-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #8C7A6B;
+}
+
+/* --- Question View --- */
+.text-center { text-align: center; }
+.mb-20 { margin-bottom: 24px; }
+
 .fq-question {
     font-family: 'Playfair Display', serif;
     font-size: 1.6rem;
     color: #5C4B43;
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
-.fq-btns { display: flex; justify-content: center; gap: 16px; }
+
+.fq-btns { display: flex; justify-content: center; gap: 16px; margin-top: 15px; }
 
 .fq-yes, .fq-no {
-    padding: 12px 30px;
+    padding: 12px 32px;
     border-radius: 50px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .fq-yes {
     background: linear-gradient(135deg, #E8A5AC, #C8858C);
     color: #fff;
     border: none;
     box-shadow: 0 6px 16px rgba(232, 165, 172, 0.45);
-    animation: fqPulse 1.8s ease-in-out infinite;
 }
+
+.pulse-btn { animation: fqPulse 1.8s ease-in-out infinite; }
 .fq-yes:hover { transform: translateY(-2px) scale(1.04); }
 .fq-yes:active { transform: scale(0.95); }
+
 .fq-no {
     background: #F4ECE6;
     color: #7A6B63;
@@ -2129,15 +2213,14 @@ body {
 }
 .fq-no:active { transform: scale(0.95); }
 
-/* ---------- 2) "How dare u" screen ---------- */
+/* --- "How dare u" screen --- */
 .fq-no-card {
-    padding: 36px 22px;
     background: linear-gradient(160deg, #FFF3F3, #FFD9DE);
     border: 2px solid #E8A5AC;
-    border-radius: 24px;
-    box-shadow: 0 12px 34px rgba(212, 123, 132, 0.3);
     text-align: center;
+    padding: 36px 22px;
 }
+
 .fq-no-emoji { display: inline-block; font-size: 4.2rem; animation: fqShake 0.6s ease-in-out; }
 .fq-no-title {
     font-family: 'Playfair Display', serif;
@@ -2146,7 +2229,8 @@ body {
     margin: 8px 0 10px;
 }
 .fq-no-text { font-size: 1.05rem; line-height: 1.7; color: #5C4B43; margin-bottom: 24px; }
-.fq-no-text b { color: #D47B84; font-size: 1.25rem; letter-spacing: 1px; }
+.fq-no-text b { color: #D47B84; font-size: 1.25rem; }
+
 .fq-back-btn {
     padding: 12px 30px;
     background: linear-gradient(135deg, #E8A5AC, #C8858C);
@@ -2158,47 +2242,8 @@ body {
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(232, 165, 172, 0.45);
 }
-.fq-back-btn:active { transform: scale(0.95); }
 
-/* ---------- 3) Thank you + written message ---------- */
-.fq-yes-card {
-    padding: 28px 20px;
-    background: #FFFBF7;
-    border: 2px solid #E8A5AC;
-    border-radius: 24px;
-    box-shadow: 0 12px 34px rgba(232, 165, 172, 0.3);
-    text-align: center;
-}
-.fq-yes-emoji { font-size: 3.4rem; animation: fqBeat 1.2s ease-in-out infinite; display: inline-block; }
-.fq-thanks {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    color: #D47B84;
-    margin: 6px 0 4px;
-}
-.fq-thanks-sub { font-size: 0.9rem; color: #8C7A6B; margin-bottom: 16px; }
-.fq-letter {
-    text-align: left;
-    padding: 20px;
-    background: #FFF5F6;
-    border: 1.5px solid #E8A5AC;
-    border-radius: 16px;
-}
-.fq-letter-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: #5C4B43;
-    margin-bottom: 10px;
-}
-.fq-letter-text {
-    font-family: 'Caveat', cursive;
-    font-size: 1.3rem;
-    line-height: 1.6;
-    color: #5C4B43;
-}
-.fq-sign { text-align: right; font-weight: 700; color: #D47B84; margin-top: 8px; }
-
-/* ---------- Emoji rain (Yes chaple) ---------- */
+/* --- Emoji Rain --- */
 .fq-rain {
     position: absolute;
     pointer-events: none;
@@ -2206,12 +2251,13 @@ body {
     animation: fqRain linear forwards;
 }
 
-/* ---------- Keyframes ---------- */
-@keyframes fqPop { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: none; } }
+/* --- Keyframes --- */
+@keyframes fqPop { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes fqPulse {
     0%, 100% { box-shadow: 0 6px 16px rgba(232, 165, 172, 0.4); }
     50% { box-shadow: 0 6px 26px rgba(232, 165, 172, 0.85); }
 }
+@keyframes fqBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 @keyframes fqShake {
     0%, 100% { transform: rotate(0); }
     15% { transform: rotate(-14deg) scale(1.1); }
@@ -2220,7 +2266,6 @@ body {
     60% { transform: rotate(10deg); }
     75% { transform: rotate(-5deg); }
 }
-@keyframes fqBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 @keyframes fqRain {
     0% { transform: translateY(0) rotate(0); opacity: 1; }
     100% { transform: translateY(var(--fall)) rotate(300deg); opacity: 0.2; }
