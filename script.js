@@ -1,3 +1,25 @@
+function checkPassword() {
+    const inputVal = document.getElementById('site-password').value;
+    const correctPassword = "26102026"; // এখানে তোমার পছন্দের পাসওয়ার্ড বসিয়ে দিয়ো (যেমন: jhuma বা অন্য কিছু)
+
+    if (inputVal === correctPassword) {
+        // পাসওয়ার্ড সঠিক হলে ওভারলে বা বক্সটি লুকিয়ে ফেলবে
+        document.getElementById('password-overlay').style.display = 'none';
+        // ব্রাউজারে সেভ করে রাখতে পারো যাতে বারবার পাসওয়ার্ড না দিতে হয়
+        localStorage.setItem('site_unlocked', 'true');
+    } else {
+        // ভুল হলে এরর মেসেজ দেখাবে
+        document.getElementById('error-msg').style.display = 'block';
+    }
+}
+
+// পেজ লোড হলে চেক করবে আগে থেকেই আনলক করা আছে কি না
+document.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('site_unlocked') === 'true') {
+        const overlay = document.getElementById('password-overlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+});
 // ==========================================
 // 0. Helpers
 // ==========================================
